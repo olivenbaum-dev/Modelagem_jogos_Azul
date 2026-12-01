@@ -19,7 +19,7 @@ from random import shuffle
 
 PECAS = 20
 CORES = 5
-EXPO = [5, 7, 9]
+EXPO = {2: 5, 3: 7, 4: 9}  # Mapeia número de jogadores para quantidade de expositores
 
 class Facade:
     """handle gui requests"""
