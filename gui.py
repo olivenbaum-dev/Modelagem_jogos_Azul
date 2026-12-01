@@ -46,7 +46,8 @@ class Expositor:
     def __init__(self, qtd_discos=5):
         estilo_coluna = "column is-third is-flex is-flex-direction-column is-align-items-center pr-5"
         borda_direita = "border-right: 2px solid #ccc;"
-        container_discos = html.DIV(self.dentro(qtd_discos), Class="is-flex is-flex-wrap-wrap is-justify-content-center")
+        # Agora container_discos organiza as colunas lado a lado
+        container_discos = html.DIV(self.dentro(qtd_discos), Class="is-flex is-justify-content-center")
         self.base = html.DIV(container_discos, Class=estilo_coluna, style=borda_direita)
 
     def dentro(self, qtd_discos):
@@ -58,15 +59,26 @@ class Expositor:
             linha_2 = html.DIV([ladrilho(), ladrilho()], Class="is-flex")
             estilo_disco = (
                 "border-radius: 50%; "
-                "border: 2px solid #888; "
-                "background-color: #f5f5f5; "
-                "padding: 14px; "
+                "border: 2px solid #8c6d3f; "
+                "background-color: #c29b61; "
+                "padding: 22px; "
                 "margin: 6px;"
             )
             return html.DIV([linha_1, linha_2], Class="is-flex is-flex-direction-column is-align-items-center",
                             style=estilo_disco)
 
-        return [disco() for _ in range(qtd_discos)]
+        def coluna(qtd_na_coluna):
+            # Cria uma div vertical empilhando até 3 discos
+            discos = [disco() for _ in range(qtd_na_coluna)]
+            return html.DIV(discos, Class="is-flex is-flex-direction-column is-align-items-center")
+
+        # Fatiamento em blocos de no máximo 3 discos
+        colunas = []
+        for i in range(0, qtd_discos, 3):
+            qtd_atual = min(3, qtd_discos - i)
+            colunas.append(coluna(qtd_atual))
+
+        return colunas
 
     def monta(self):
         return self.base
