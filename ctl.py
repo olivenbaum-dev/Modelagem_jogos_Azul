@@ -15,11 +15,12 @@ Changelog
 |   **SPDX-License-Identifier:** `GNU General Public License v3.0 or later <https://is.gd/3Udt>`_.
 |   `Labase <https://labase.github.io/>`_ - `NCE <https://portal.nce.ufrj.br>`_ - `UFRJ <https://ufrj.br/>`_.
 """
+import unittest
 from random import shuffle
 
 PECAS = 20
 CORES = 5
-EXPO = {2: 5, 3: 7, 4: 9}  # Mapeia número de jogadores para quantidade de expositores
+EXPO = [1,2,3,4,5, 7, 9]
 
 class Facade:
     """handle gui requests"""
@@ -35,6 +36,7 @@ class Facade:
         """ Embaralha os ladrilhos e adiciona na fábrica. """
         fabrica = [f"{peca}_{cor}" for peca in range(PECAS) for cor in range(CORES)]
         shuffle(fabrica)
+        # fabrica = range(0,100)
         return fabrica
 
     def inicia_expositores(self):
@@ -52,3 +54,27 @@ class Facade:
         pass
 
     """Outras funcionalidades do Facade:"""
+
+from unittest import TestCase
+
+class FacadeTestCase(TestCase):
+    def setUp(self):
+        self.fx = Facade
+    def tearDown(self):
+        pass
+    def test_fabricantes(self):
+        fb = self.fx.inicia_fabrica(None)
+        self.assertIn('1_4',fb)
+
+        self.assertEqual(len(fb), 100)
+    def test_expositores(self):
+        fbr = self.fx(None)
+        fb = fbr.inicia_fabrica()
+        xp = fbr.inicia_expositores()
+        self.assertIn('1_1',[xpu[-3:]for xpu in xp])
+        # self.assertIn('expo0#1_1',xp)
+
+        self.assertEqual(len(xp), 20)
+
+if __name__ == '__main__':
+    unittest.main()
