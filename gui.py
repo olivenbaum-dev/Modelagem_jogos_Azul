@@ -19,6 +19,7 @@ Changelog
 """
 
 import math
+from ctl import Facade
 from browser import document, html  # type: ignore[PyUnresolvedReferences]
 
 
@@ -82,11 +83,10 @@ class CentroMesa:
 
 class Expositor:
     """Organiza os discos expositores em círculo ao redor do centro de mesa."""
-    def __init__(self, qtd_discos=5):
+    def __init__(self, qtd_discos=5, pecas_discos=None):
         estilo_coluna = "column is-third is-flex is-flex-direction-column is-align-items-center is-justify-content-center pr-5"
         borda_direita = "border-right: 2px solid #ccc;"
 
-        # Tamanho da arena circular e raio de distância dos discos
         tamanho_arena = 440
         raio = 175
 
@@ -96,19 +96,22 @@ class Expositor:
             f"height: {tamanho_arena}px;"
         )
 
-        elementos = [CentroMesa().monta()] + self.dentro(qtd_discos, tamanho_arena, raio)
+        elementos = [CentroMesa().monta()] + self.dentro(
+            qtd_discos, tamanho_arena, raio, pecas_discos
+        )
         arena_circular = html.DIV(elementos, style=estilo_arena)
         self.base = html.DIV(arena_circular, Class=estilo_coluna, style=borda_direita)
 
-    def dentro(self, qtd_discos, tamanho_arena, raio):
+    def dentro(self, qtd_discos, tamanho_arena, raio, pecas_discos=None):
         centro = tamanho_arena / 2
 
-        def ladrilho():
-            return html.DIV(Class="box p-0 m-1 has-background-white tile-slot")
+        def ladrilho(cor=None):
+            classe_cor = f"cor-{cor}" if cor is not None else "has-background-white"
+            return html.DIV(Class=f"box p-0 m-1 tile-slot {classe_cor}")
 
-        def disco(x, y):
-            linha_1 = html.DIV([ladrilho(), ladrilho()], Class="is-flex")
-            linha_2 = html.DIV([ladrilho(), ladrilho()], Class="is-flex")
+        def disco(x, y, cores_disco):
+            linha_1 = html.DIV([ladrilho(cores_disco[0]), ladrilho(cores_disco[1])], Class="is-flex")
+            linha_2 = html.DIV([ladrilho(cores_disco[2]), ladrilho(cores_disco[3])], Class="is-flex")
             estilo_disco = (
                 "position: absolute; "
                 f"left: {x:.1f}px; "
@@ -127,11 +130,11 @@ class Expositor:
 
         discos = []
         for i in range(qtd_discos):
-            # -math.pi / 2 faz o primeiro disco começar no topo (12h)
             angulo = (2 * math.pi * i / qtd_discos) - (math.pi / 2)
             x = centro + raio * math.cos(angulo)
             y = centro + raio * math.sin(angulo)
-            discos.append(disco(x, y))
+            cores_disco = pecas_discos[i] if pecas_discos else [None, None, None, None]
+            discos.append(disco(x, y, cores_disco))
 
         return discos
 
@@ -144,14 +147,16 @@ class AzulGUI:
     html = html
 
     def monta(self, completo=True):
+        self.facade = Facade(self, jogadores=2)
+        pecas_discos = self.facade.sortear_para_expositores(qtd_discos=5)
+
         tabuleiro = self.document.body
-        part = Expositor(qtd_discos=5).monta()
+        part = Expositor(qtd_discos=5, pecas_discos=pecas_discos).monta()
         part2 = PorLadrilhos().monta()
         part3 = PorLadrilhos(completo=True).monta()
         tabu_box = html.DIV([part, part2, part3], Class="columns is-mobile")
         tabu_box = html.DIV(tabu_box, Class="container", style="max-width: 950px;")
         tabuleiro <= tabu_box
-        print("tabuleiro")
 
 
 def azul(br):

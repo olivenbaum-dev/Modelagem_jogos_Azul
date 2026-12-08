@@ -71,6 +71,11 @@ class MyServer(object):
         def send_static():
             print("filename gui")
             return static_file("gui.py", root=".", mimetype="text/python")
+
+        @self.app.route('/ctl.py')
+        def send_ctl():
+            return static_file("ctl.py", root=".", mimetype="text/python")
+
     def run(self):
         run(self.app, host='0.0.0.0', port=8080)
 # Example usage

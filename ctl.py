@@ -54,6 +54,13 @@ class Facade:
     def escolhe_linha_do_modelo(self, linha):
         pass
 
+    def sortear_para_expositores(self, qtd_discos=5):
+        """Retira 4 peças aleatórias da fábrica para cada disco expositor."""
+        return [
+            [int(self.fabrica.pop().split("_")[1]) for _ in range(4)]
+            for _ in range(qtd_discos)
+        ]
+
     """Outras funcionalidades do Facade:"""
 
 from unittest import TestCase
