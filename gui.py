@@ -32,15 +32,23 @@ class PorLadrilhos:
     def dentro(self, completo=False):
         ass = "column is-third is-flex is-flex-direction-column-reverse is-align-items-flex-end pr-5"
 
-        def ladrilhos():
-            ld = html.DIV(Class="box p-0 m-1 has-background-white tile-slot")
+        def ladrilhos(classe_cor):
+            ld = html.DIV(Class=f"box p-0 m-1 tile-slot {classe_cor}")
             return html.DIV(ld, Class="is-flex mb-2")
 
-        def col(siz=5):
+        def col(idx_col, siz=5):
             qtd = 5 if completo else (5 - siz + 1)
-            return html.DIV([ladrilhos() for _ in range(qtd)], Class=ass)
+            elementos = []
+            for idx_linha in range(qtd):
+                if completo:
+                    cor_idx = (idx_col + idx_linha + 1) % 5
+                    classe_cor = f"cor-{cor_idx}"
+                else:
+                    classe_cor = "has-background-white"
+                elementos.append(ladrilhos(classe_cor))
+            return html.DIV(elementos, Class=ass)
 
-        return [col(siz) for siz in range(5, 0, -1)]
+        return [col(idx_col, siz) for idx_col, siz in enumerate(range(5, 0, -1))]
 
     def monta(self):
         return self.base

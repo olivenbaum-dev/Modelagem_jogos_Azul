@@ -41,7 +41,11 @@ BODY = '''
             background-color: #d8c3a5; 
             padding: 2rem;
         }
-
+    .cor-0 { background-color: #8a9396 !important; } /* Cinza azulado */
+    .cor-1 { background-color: #dfc17d !important; } /* Amarelo */
+    .cor-2 { background-color: #d38377 !important; } /* Salmão */
+    .cor-3 { background-color: #7b7265 !important; } /* Marrom */
+    .cor-4 { background-color: #b2beb5 !important; } /* Verde-água */
   </style>
 </head>
 <body>
